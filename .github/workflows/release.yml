@@ -1,0 +1,58 @@
+name: Custom Title
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Fetch Dalamud references
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile "$env:RUNNER_TEMP/dalamud.zip"
+          Expand-Archive "$env:RUNNER_TEMP/dalamud.zip" "$env:RUNNER_TEMP/dalamud"
+          $dll = Get-Item "$env:RUNNER_TEMP/dalamud/Dalamud.dll"
+          $api = (Get-Content CustomTitle.json -Raw | ConvertFrom-Json).DalamudApiLevel
+          if ($dll.VersionInfo.FileMajorPart -ne $api) { throw "Review Dalamud API compatibility before releasing" }
+          "DalamudLibPath=$($dll.DirectoryName)" | Add-Content $env:GITHUB_ENV
+      - id: package
+        run: ./release.ps1 -Repository $env:GITHUB_REPOSITORY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            dist/CustomTitle.zip
+            dist/repo.json
+          if-no-files-found: error
+    outputs:
+      tag: ${{ steps.package.outputs.tag }}
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: custom-title-release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - name: Publish new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA" || exit 0
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$TAG" CustomTitle.zip repo.json --target "$GITHUB_SHA" --title "Custom Title $TAG" --notes "" --latest
