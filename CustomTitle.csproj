@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.6.8</Version>
+    <DalamudLibPath Condition="'$(DalamudLibPath)'==''">$(APPDATA)\XIVLauncher\addon\Hooks\dev</DalamudLibPath>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+    <EmbeddedResource Include="Assets/Festive Sleighside Whisper.png" LogicalName="CustomTitle.Festive.png" />
+    <EmbeddedResource Include="ChristmasDefaults.json" LogicalName="CustomTitle.ChristmasDefaults.json" />
+    <Reference Include="Dalamud;Dalamud.Bindings.ImGui;FFXIVClientStructs;InteropGenerator.Runtime">
+      <HintPath>$(DalamudLibPath)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <None Update="CustomTitle.json;*.md;LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

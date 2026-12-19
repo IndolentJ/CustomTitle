@@ -1,0 +1,18 @@
+{
+  "Author": "Custom Title project",
+  "Name": "Custom Title Screen",
+  "InternalName": "CustomTitle",
+  "AssemblyVersion": "0.6.8.0",
+  "Description": "Show a local picture behind the native title menu. Configure with /customtitle or the plugin settings button.",
+  "Punchline": "Choose a title background, gentle snowfall and logo visibility.",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "Tags": [
+    "title",
+    "background",
+    "menu"
+  ],
+  "LoadRequiredState": 0,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0
+}
