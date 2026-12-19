@@ -1,0 +1,26 @@
+[
+  {
+    "Author": "Custom Title project",
+    "Name": "Custom Title Screen",
+    "InternalName": "CustomTitle",
+    "AssemblyVersion": "0.6.8.0",
+    "Description": "Show a local picture behind the native title menu. Configure with /customtitle or the plugin settings button.",
+    "Punchline": "Choose a title background, gentle snowfall and logo visibility.",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "Tags": [
+      "title",
+      "background",
+      "menu"
+    ],
+    "LoadRequiredState": 0,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "RepoUrl": "https://github.com/IndolentJ/CustomTitle",
+    "DownloadLinkInstall": "https://github.com/IndolentJ/CustomTitle/releases/download/v0.6.8/CustomTitle.zip",
+    "DownloadLinkUpdate": "https://github.com/IndolentJ/CustomTitle/releases/download/v0.6.8/CustomTitle.zip",
+    "DownloadLinkTesting": "https://github.com/IndolentJ/CustomTitle/releases/download/v0.6.8/CustomTitle.zip",
+    "LastUpdate": 1797681022,
+    "DownloadCount": 0
+  }
+]
